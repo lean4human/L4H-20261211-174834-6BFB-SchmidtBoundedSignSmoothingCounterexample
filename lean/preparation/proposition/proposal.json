@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f$ be any real-valued arithmetic function on the positive integers with $f(n)\\ge1$ for every $n\\ge1$. Suppose that $f(n)\\ll q^*(n)$ as $n\\to\\infty$, in the magnitude sense that there are $C>0$ and $M\\ge1$ such that $|f(n)|\\le C|q^*(n)|$ for all $n\\ge M$. Write $g=f^{-1}$ for its Dirichlet inverse. Schmidt’s Theorem 1.4 asserts both of the following.",
+      "id": "input-and-growth",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ f g : ArithmeticFunction ℝ,\n    (∀ n : ℕ, 1 ≤ n → 1 ≤ f n) →\n    (∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n → |f n| ≤ C * |(SchmidtBoundedSmoothing.qStar n : ℝ)|) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product of real-valued arithmetic functions is $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$ for $n\\ge1$. The unit is $\\delta_1$, which equals one at one and zero elsewhere. Since $f(1)\\ge1$, the unique inverse $g$ satisfies $f*g=g*f=\\delta_1$.",
+      "id": "dirichlet-inverse",
+      "lean_fragment": "  ∀ f g : ArithmeticFunction ℝ,\n    (∀ n : ℕ, 1 ≤ n → 1 ≤ f n) →\n    (∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n → |f n| ≤ C * |(SchmidtBoundedSmoothing.qStar n : ℝ)|) →\n    f * g = 1 → g * f = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the two kernels coefficientwise by\n\n$$\nP(z)=\\prod_{m\\ge 1}(1+z^m),\\qquad q(n)=[z^n]P(z),\\qquad q^*(n)=[z^n]P(z)^{-1}\\quad(n\\ge0).\n$$",
+      "id": "partition-kernel",
+      "lean_fragment": "noncomputable def SchmidtBoundedSmoothing.q (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∏ m ∈ Finset.Icc 1 n, (1 + (PowerSeries.X : PowerSeries ℤ) ^ m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the two kernels coefficientwise by\n\n$$\nP(z)=\\prod_{m\\ge 1}(1+z^m),\\qquad q(n)=[z^n]P(z),\\qquad q^*(n)=[z^n]P(z)^{-1}\\quad(n\\ge0).\n$$",
+      "id": "reciprocal-kernel",
+      "lean_fragment": "noncomputable def SchmidtBoundedSmoothing.qStar (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∏ m ∈ Finset.Icc 1 n,\n      ∑ k ∈ Finset.range (n + 1), (-((PowerSeries.X : PowerSeries ℤ) ^ m)) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge1$, use the discrete convolutions\n\n$$\nc_1[g](n)=\\sum_{j=1}^n g(j)q(n-j),\\qquad\nc_2[g](n)=\\sum_{j=1}^n g(j)q^*(n-j).\n$$",
+      "id": "discrete-convolutions",
+      "lean_fragment": "noncomputable def SchmidtBoundedSmoothing.convolve\n    (g : ArithmeticFunction ℝ) (kernel : ℕ → ℤ) (n : ℕ) : ℝ :=\n  ∑ j ∈ Finset.Icc 1 n, g j * (kernel (n - j) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper’s sign convention includes $\\operatorname{sgn}(0)=+1$.\n\n$$\n\\operatorname{sgn}(x)=\n\\begin{cases}\n-1 & x<0,\\\\\n+1 & x\\ge0.\n\\end{cases}\n$$",
+      "id": "sign-with-zero",
+      "lean_fragment": "noncomputable def SchmidtBoundedSmoothing.sign (x : ℝ) : ℤ :=\n  if x < 0 then -1 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(A)** There exists $N_A\\ge1$ such that for every $n\\ge N_A$,\n\n$$\n\\operatorname{sgn}(c_2[g](n+1))=-\\operatorname{sgn}(c_2[g](n)).\n$$",
+      "id": "part-a",
+      "lean_fragment": "    let c2 := SchmidtBoundedSmoothing.convolve g SchmidtBoundedSmoothing.qStar\n    (∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      SchmidtBoundedSmoothing.sign (c2 (n + 1)) =\n        -(SchmidtBoundedSmoothing.sign (c2 n))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(B)** There exist $N_B\\ge1$ and $s\\in\\{-1,+1\\}$ such that for every $n\\ge N_B$,\n\n$$\n\\operatorname{sgn}(c_1[g](n))=s.\n$$",
+      "id": "part-b",
+      "lean_fragment": "    let c1 := SchmidtBoundedSmoothing.convolve g SchmidtBoundedSmoothing.q\n    let c2 := SchmidtBoundedSmoothing.convolve g SchmidtBoundedSmoothing.qStar\n    (∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      SchmidtBoundedSmoothing.sign (c2 (n + 1)) =\n        -(SchmidtBoundedSmoothing.sign (c2 n))) ∧\n    (∃ N : ℕ, 1 ≤ N ∧ ∃ s : ℤ, ∀ n : ℕ, N ≤ n →\n      SchmidtBoundedSmoothing.sign (c1 n) = s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e8f2242c13da030423859ad0b086f7a1baf5b7a3",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full universal claim. Under the same input assumptions, the second transform is required to alternate signs eventually and the first transform is required to have an eventually constant sign. The sign at zero is positive.",
+      "credit": "Maxie Dion Schmidt stated both claims in version one of his preprint, in Theorem One point Four. Trureturing contributors gave a written refutation of both parts with one bounded input taking the values two and ten in the fixed dossier. The dossier separately cites a Mellin argument for an input taking the values two and four.",
+      "motivation": "Schmidt studied whether convolution with the distinct-part partition kernel and its reciprocal gives predictable eventual signs for the Dirichlet inverse of a positive arithmetic function under a growth bound.",
+      "statement": "Let $f$ be any real-valued arithmetic function on the positive integers with $f(n)\\ge1$ for every $n\\ge1$. Suppose that $f(n)\\ll q^*(n)$ as $n\\to\\infty$, in the magnitude sense that there are $C>0$ and $M\\ge1$ such that $|f(n)|\\le C|q^*(n)|$ for all $n\\ge M$. Write $g=f^{-1}$ for its Dirichlet inverse. Schmidt’s Theorem 1.4 asserts both of the following.\n\n**(A)** There exists $N_A\\ge1$ such that for every $n\\ge N_A$,\n\n$$\n\\operatorname{sgn}(c_2[g](n+1))=-\\operatorname{sgn}(c_2[g](n)).\n$$\n\n**(B)** There exist $N_B\\ge1$ and $s\\in\\{-1,+1\\}$ such that for every $n\\ge N_B$,\n\n$$\n\\operatorname{sgn}(c_1[g](n))=s.\n$$",
+      "title": "Schmidt’s sign-smoothing theorem for Dirichlet inverses"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原文的完整全称断言。在同一组输入假设下，第二卷积的相邻符号最终交替，第一卷积的符号最终恒定，且零按正号处理。",
+      "credit": "Maxie Dion Schmidt 在预印本第一版的定理一点四陈述两项断言。Trureturing 贡献者在固定档案中用同一个取值为二和十的有界输入给出两项的书面否证。档案另引一项针对取值为二和四的输入的 Mellin 论证。",
+      "motivation": "Schmidt 研究正值算术函数在给定增长上界时，其狄利克雷逆经互异分拆核及其倒数核卷积后，是否会呈现可预测的最终符号。",
+      "statement": "设 $f$ 是任意定义在正整数上的实值算术函数，且对每个 $n\\ge1$ 都有 $f(n)\\ge1$。假设 $f(n)\\ll q^*(n)$（$n\\to\\infty$）。这里按绝对值理解增长条件，即存在 $C>0$ 和 $M\\ge1$，使得每个 $n\\ge M$ 都满足 $|f(n)|\\le C|q^*(n)|$。记 $g=f^{-1}$ 为其狄利克雷逆。Schmidt 的定理 1.4 同时断言以下两项。\n\n**(A)** 存在 $N_A\\ge1$，使得对每个 $n\\ge N_A$ 均有\n\n$$\n\\operatorname{sgn}(c_2[g](n+1))=-\\operatorname{sgn}(c_2[g](n)).\n$$\n\n**(B)** 存在 $N_B\\ge1$ 和 $s\\in\\{-1,+1\\}$，使得对每个 $n\\ge N_B$ 均有\n\n$$\n\\operatorname{sgn}(c_1[g](n))=s.\n$$",
+      "title": "Schmidt 关于狄利克雷逆的符号平滑定理"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-174834-6BFB-SchmidtBoundedSignSmoothingCounterexample",
+  "review_scope": {
+    "boundary_cases": "Both kernels have constant coefficient one and both convolution sums include their final summand with kernel index zero. Both growth and eventuality are stated from positive cutoffs. The sign function sends zero to positive one.",
+    "correspondence": {
+      "conclusion": "Part A requires the sign of the raw second transform at the successor index to equal the negative of the current sign eventually. Part B requires the sign of the first transform to equal one fixed sign eventually.",
+      "correspondence": "Lean expresses the two eventual statements by independent positive cutoffs, which can also be replaced by their maximum. A fixed integer in part B must be a sign by evaluation at its own cutoff, where the tail is nonempty.",
+      "definitions": "Section One point One supplies the Dirichlet product and inverse. Definition One point One supplies the two coefficient kernels. Definition One point Three supplies the selected discrete convolutions. Theorem One point Four defines the sign at zero to be positive.",
+      "hypotheses": "Every positive index has input value at least one. For all indices from a positive cutoff, the input magnitude is bounded by a positive constant times the reciprocal kernel magnitude. The inverse equations specify the same unique inverse in each conclusion.",
+      "reviewer": "site-review-yP-M66N13m6B0azCpepSrXzU_Y0CLCeXDjw1M_mGFhI",
+      "scope": "The target contains the full general theorem as asserted in the preprint. The fixed bounded input and its strict sign oscillations provide evidence for a written refutation. The discussion of further transforms after the theorem supplies a separate research direction without a quantified question.",
+      "source_statement": "The frozen manuscript records both assertions of Theorem One point Four by Maxie Dion Schmidt on page three of version one. The source states the universal assertion in the positive direction."
+    },
+    "dependencies": "The target uses Mathlib arithmetic functions, finite sums and products, and formal power series. The source definitions come from Schmidt. The external written refutation is cited as literature and remains a separate proof obligation in Lean.",
+    "domains": "Arithmetic functions have real values on positive integers, with a conventional zero entry in the Lean type. The partition kernels have integer coefficients and include index zero. The convolutions cast those coefficients to real values.",
+    "nonvacuity": "The fixed dossier supplies a single positive input with values two and ten and verifies the magnitude bound with constant ten from index three. Its explicit inverse satisfies the two Dirichlet product equations.",
+    "preparer": "site-publication-e8f2242c13da030423859ad0b086f7a1baf5b7a3",
+    "reviewer": "site-review-yP-M66N13m6B0azCpepSrXzU_Y0CLCeXDjw1M_mGFhI",
+    "source_sha256": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1",
+    "target_digest": "e415a4a48311975283adf665d4dc4f88538f8d4bf0db25388c1c146709e803b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maxie Dion Schmidt"
+    ],
+    "locator": "Version one of the arXiv paper, page three, Theorem One point Four, parts A and B. The kernels are in Definition One point One on page two and the convolutions are in Definition One point Three on page three.",
+    "path": "README.md",
+    "prior_credit": "Maxie Dion Schmidt stated the two general assertions as a theorem in his 2026 preprint. The fixed Trureturing dossier gives an elementary written refutation of both assertions using the same input with values two and ten. The dossier also cites issue 37562 for a Mellin argument using values two and four.",
+    "revision": "e8f2242c13da030423859ad0b086f7a1baf5b7a3",
+    "sha256": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1"
+  },
+  "source_digest": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1",
+  "sources": {
+    "README.md": {
+      "sha256": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def SchmidtBoundedSmoothing.q (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∏ m ∈ Finset.Icc 1 n, (1 + (PowerSeries.X : PowerSeries ℤ) ^ m))\n\nnoncomputable def SchmidtBoundedSmoothing.qStar (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∏ m ∈ Finset.Icc 1 n,\n      ∑ k ∈ Finset.range (n + 1), (-((PowerSeries.X : PowerSeries ℤ) ^ m)) ^ k)\n\nnoncomputable def SchmidtBoundedSmoothing.convolve\n    (g : ArithmeticFunction ℝ) (kernel : ℕ → ℤ) (n : ℕ) : ℝ :=\n  ∑ j ∈ Finset.Icc 1 n, g j * (kernel (n - j) : ℝ)\n\nnoncomputable def SchmidtBoundedSmoothing.sign (x : ℝ) : ℤ :=\n  if x < 0 then -1 else 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ f g : ArithmeticFunction ℝ,\n    (∀ n : ℕ, 1 ≤ n → 1 ≤ f n) →\n    (∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n → |f n| ≤ C * |(SchmidtBoundedSmoothing.qStar n : ℝ)|) →\n    f * g = 1 → g * f = 1 →\n    let c1 := SchmidtBoundedSmoothing.convolve g SchmidtBoundedSmoothing.q\n    let c2 := SchmidtBoundedSmoothing.convolve g SchmidtBoundedSmoothing.qStar\n    (∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      SchmidtBoundedSmoothing.sign (c2 (n + 1)) =\n        -(SchmidtBoundedSmoothing.sign (c2 n))) ∧\n    (∃ N : ℕ, 1 ≤ N ∧ ∃ s : ℤ, ∀ n : ℕ, N ≤ n →\n      SchmidtBoundedSmoothing.sign (c1 n) = s)\n",
+    "state": "preparing",
+    "target_digest": "e415a4a48311975283adf665d4dc4f88538f8d4bf0db25388c1c146709e803b6"
+  },
+  "target_id": "proposition"
+}

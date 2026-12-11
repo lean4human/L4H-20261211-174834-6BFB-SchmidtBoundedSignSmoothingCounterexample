@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity includes the index one, and the growth cutoff may skip initial reciprocal coefficients that vanish. The index zero of an arithmetic function carries only the Lean padding value.",
+      "clause": "input-and-growth",
+      "conclusion": "The same two input hypotheses precede the two asserted sign patterns. They are antecedents of the universal claim.",
+      "definitions": "The starred sequence is the reciprocal product coefficient kernel from Definition One point One. The frozen expansion of the source asymptotic bound uses its magnitude.",
+      "dependencies": "The real absolute value in the growth bound applies after the integer reciprocal coefficient is cast to the real numbers.",
+      "hypotheses": "The lower bound is pointwise and the upper bound is eventual. The upper bound has a strictly positive real constant and one positive integer cutoff.",
+      "nonvacuity": "The fixed dossier verifies these hypotheses for the bounded positive input, with constant ten from index three. The sign alternation of the reciprocal coefficients makes a magnitude interpretation substantive.",
+      "quantifiers": "For every real-valued arithmetic input, positivity holds at each positive integer. The growth constant and starting index can be chosen for that input and precede the universal tail index.",
+      "scope_and_credit": "The universal input conditions are Schmidt’s. The expression of the asymptotic notation by an explicit magnitude bound is stated in both translations and the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product and inverse are described at positive indices, including one. At index zero both arithmetic functions carry the conventional Lean value zero.",
+      "clause": "dirichlet-inverse",
+      "conclusion": "Both products with the inverse are the unit. The single inverse so determined is the input used in the two discrete convolutions.",
+      "definitions": "Mathlib multiplication of arithmetic functions is Dirichlet multiplication, the divisor sum given in the manuscript. Its unit is the indicator of index one.",
+      "dependencies": "The representation relies on Mathlib arithmetic functions, their Dirichlet multiplication and unit, and uniqueness of a two-sided inverse.",
+      "hypotheses": "The first value is at least one and is therefore nonzero in the real field. This is the condition ensuring existence of the Dirichlet inverse.",
+      "nonvacuity": "The usual recursive inversion is defined from the reciprocal of the first value. The dossier also constructs the two-sided inverse of its specific input explicitly.",
+      "quantifiers": "Lean quantifies over an input and a candidate inverse, then requires that candidate to satisfy the two inverse equations. The unique inverse gives the same quantification as the manuscript.",
+      "scope_and_credit": "Schmidt describes both product orders in the first section. The nonzero criterion on page two and the reciprocal first term explain the apparent printed slip on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the finite product has no factors and is the unit, with constant coefficient one. This matches the kernel at zero.",
+      "clause": "partition-kernel",
+      "conclusion": "Taking the specified coefficient of the finite product gives exactly the coefficient of the coefficientwise infinite product.",
+      "definitions": "The ordinary kernel is the coefficient in the generating product whose factor at each positive index is one plus the corresponding monomial.",
+      "dependencies": "The coefficient operator is over integer formal power series. Its values are cast to real numbers when used in the first discrete convolution.",
+      "hypotheses": "Factors above the coefficient degree contribute only their constant term to that coefficient. Each factor has constant term one.",
+      "nonvacuity": "The product is well-defined degree by degree, since every fixed degree receives contributions from finitely many factors.",
+      "quantifiers": "A coefficient is specified for every natural index, including zero. The internal finite product ranges over all positive factor indices up to that coefficient degree.",
+      "scope_and_credit": "The coefficient identity is Schmidt’s Definition One point One, equation Three a. The bounded truncation implements the same kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor product has constant coefficient one at degree zero. At positive degrees the coefficients are allowed to be zero or negative.",
+      "clause": "reciprocal-kernel",
+      "conclusion": "The finite product of truncated inverse factors has the same coefficient in the requested degree as the full reciprocal product.",
+      "definitions": "The starred kernel is the coefficient of the reciprocal of the ordinary product. The finite sum in Lean is the geometric expansion in the negative of the corresponding monomial.",
+      "dependencies": "The integer power series truncation retains every term through the requested degree. Absolute value is applied only in the input growth condition.",
+      "hypotheses": "Each factor of the original product has unit constant term. A geometric-series term above the coefficient degree has larger degree and cannot affect that coefficient.",
+      "nonvacuity": "The inverse formal product exists because each factor has constant coefficient one. The coefficientwise product is well-defined at every finite degree.",
+      "quantifiers": "For each natural degree the outer product includes exactly the relevant positive factor indices, with a finite inner sum through the degree.",
+      "scope_and_credit": "The signed reciprocal kernel comes from Schmidt’s Definition One point One, equation Three b. The same definition feeds the growth assumption and the second convolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last summand uses the zero coefficient of the kernel. Natural subtraction agrees with index difference throughout the inclusive summation range.",
+      "clause": "discrete-convolutions",
+      "conclusion": "The helper reproduces both stated discrete sums when instantiated with the respective kernels. The two instances are bound before the sign claims.",
+      "definitions": "The common Lean helper takes a real arithmetic function and an integer coefficient sequence. It multiplies the inverse value by the chosen real cast of the shifted coefficient.",
+      "dependencies": "The finite inclusive interval in Mathlib and the integer-to-real coercion preserve the summation limits and the real convolution values.",
+      "hypotheses": "The two instantiations in the target use the same Dirichlet inverse, taking the ordinary kernel for the first transform and the reciprocal kernel for the second.",
+      "nonvacuity": "At the first positive index, each sum has a single term and evaluates to the first inverse value because each kernel has constant coefficient one.",
+      "quantifiers": "The manuscript specifies each convolution for every positive index and sums over all positive input indices up to that output index.",
+      "scope_and_credit": "Both target convolutions come from Schmidt’s Definition One point Three, equations Five a and Five b, evaluated at the inverse as required by the theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test at zero is false because it is strict, so the zero convolution value yields positive one.",
+      "clause": "sign-with-zero",
+      "conclusion": "Exactly the paper’s signed values are available in both parts, with zero falling in the positive branch.",
+      "definitions": "The Lean conditional returns negative one for strictly negative inputs and positive one otherwise, agreeing with absolute value divided by the input at nonzero arguments.",
+      "dependencies": "The definition relies on real order and integer units. This sign rule also supplies the implicit two-element range of the constant in part B.",
+      "hypotheses": "The sign convention requires a real argument. The two convolution values are real, and the sign is an integer with the two allowed unit values.",
+      "nonvacuity": "Each signed result is attainable on a real argument, and the specified value at zero gives a total sign function.",
+      "quantifiers": "The sign function is defined for every real argument, so the assertions also apply to indices at which either discrete convolution is zero.",
+      "scope_and_credit": "Theorem One point Four explicitly assigns one to zero. The fixed refutation uses strictly signed entries, which gives its contradiction under this convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor and current indices are positive, and their convolution values may vanish. The strict sign witness uses nonzero coefficients to force failure.",
+      "clause": "part-a",
+      "conclusion": "The sign at the successor index equals the integer negative of the sign at the current index. The negative is applied to the sign itself.",
+      "definitions": "The target uses the sign with positive value at zero and the reciprocal-kernel transform for the raw second convolution.",
+      "dependencies": "The logical link uses the reciprocal kernel, the second discrete convolution, and the source convention for sign. Eventual alternation would give a constant parity-weighted sign.",
+      "hypotheses": "Part A is under exactly the same input positivity, magnitude bound and two inverse equations used by both branches.",
+      "nonvacuity": "The fixed admissible input has both strict signs after every cutoff for the parity-weighted second convolution. This precludes an eventual constant parity-weighted sign.",
+      "quantifiers": "For each admissible input and its unique inverse, there is a positive cutoff from which the equality holds at every index.",
+      "scope_and_credit": "This is the full statement of Schmidt’s part A. The dossier separately establishes its failure with the same input used to defeat part B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff itself belongs to the tail, ensuring the integer sign occurs and therefore lies in the stated two-element set. Zero values use the positive sign.",
+      "clause": "part-b",
+      "conclusion": "The sign of the first transform is constant at every index in the tail. The two branches are asserted in conjunction under their common antecedents.",
+      "definitions": "The first transform uses the ordinary kernel. Evaluation at the cutoff forces the fixed integer to be one of the two output values of the sign function.",
+      "dependencies": "The ordinary kernel and the first discrete convolution supply the sequence. Choosing the larger of the two cutoffs yields a common cutoff if desired.",
+      "hypotheses": "The shared positivity, magnitude bound and inverse equations are the only input hypotheses. The index cutoff is allowed to depend on the input.",
+      "nonvacuity": "The fixed admissible input yields both strictly positive and strictly negative terms of the first transform after every cutoff, defeating each fixed choice of sign.",
+      "quantifiers": "For each admissible input and inverse, a positive cutoff and one fixed sign precede the universal quantifier over every tail index.",
+      "scope_and_credit": "This is the full statement of Schmidt’s part B. The dossier also establishes its separate failure for the bounded input.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dce30e4f0ec0b6ce435747cc1fa2e03abdd9230b4f5424ff6d0a755032fbc90c",
+  "repository": "lean4human/L4H-20261211-174834-6BFB-SchmidtBoundedSignSmoothingCounterexample",
+  "reviewer_operation": "site-review-yP-M66N13m6B0azCpepSrXzU_Y0CLCeXDjw1M_mGFhI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both parts of Schmidt’s Theorem One point Four in version one are accounted for, including the original direction, shared positivity and reciprocal-kernel growth bound, the unique Dirichlet inverse, the two coefficient kernels and discrete convolutions, and the positive sign at zero. Part A uses the raw second transform. Part B asserts eventual constancy of the first transform. The growth bound is explicitly read in magnitude. The fixed Trureturing counterexample concerns the same theorem and is credited as a later written refutation of both parts.",
+  "source_digest": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1",
+  "target_id": "proposition"
+}
