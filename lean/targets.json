@@ -24,6 +24,30 @@
           "value": "该断言检验正性与倒数核的增长上界能否同时决定同一狄利克雷逆的两种最终符号。"
         }
       },
+      "review": {
+        "boundary_cases": "Both kernels have constant coefficient one and both convolution sums include their final summand with kernel index zero. Both growth and eventuality are stated from positive cutoffs. The sign function sends zero to positive one.",
+        "correspondence": {
+          "conclusion": "Part A requires the sign of the raw second transform at the successor index to equal the negative of the current sign eventually. Part B requires the sign of the first transform to equal one fixed sign eventually.",
+          "correspondence": "Lean expresses the two eventual statements by independent positive cutoffs, which can also be replaced by their maximum. A fixed integer in part B must be a sign by evaluation at its own cutoff, where the tail is nonempty.",
+          "definitions": "Section One point One supplies the Dirichlet product and inverse. Definition One point One supplies the two coefficient kernels. Definition One point Three supplies the selected discrete convolutions. Theorem One point Four defines the sign at zero to be positive.",
+          "hypotheses": "Every positive index has input value at least one. For all indices from a positive cutoff, the input magnitude is bounded by a positive constant times the reciprocal kernel magnitude. The inverse equations specify the same unique inverse in each conclusion.",
+          "reviewer": "site-review-yP-M66N13m6B0azCpepSrXzU_Y0CLCeXDjw1M_mGFhI",
+          "scope": "The target contains the full general theorem as asserted in the preprint. The fixed bounded input and its strict sign oscillations provide evidence for a written refutation. The discussion of further transforms after the theorem supplies a separate research direction without a quantified question.",
+          "source_statement": "The frozen manuscript records both assertions of Theorem One point Four by Maxie Dion Schmidt on page three of version one. The source states the universal assertion in the positive direction."
+        },
+        "dependencies": "The target uses Mathlib arithmetic functions, finite sums and products, and formal power series. The source definitions come from Schmidt. The external written refutation is cited as literature and remains a separate proof obligation in Lean.",
+        "domains": "Arithmetic functions have real values on positive integers, with a conventional zero entry in the Lean type. The partition kernels have integer coefficients and include index zero. The convolutions cast those coefficients to real values.",
+        "evidence": {
+          "audit_sha256": "659a4b0e01e4b4afa37e8c286c0a91e040951ead21591ae51e20dd5a7a770850",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dce30e4f0ec0b6ce435747cc1fa2e03abdd9230b4f5424ff6d0a755032fbc90c"
+        },
+        "nonvacuity": "The fixed dossier supplies a single positive input with values two and ten and verifies the magnitude bound with constant ten from index three. Its explicit inverse satisfies the two Dirichlet product equations.",
+        "preparer": "site-publication-e8f2242c13da030423859ad0b086f7a1baf5b7a3",
+        "reviewer": "site-review-yP-M66N13m6B0azCpepSrXzU_Y0CLCeXDjw1M_mGFhI",
+        "source_sha256": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1",
+        "target_digest": "e415a4a48311975283adf665d4dc4f88538f8d4bf0db25388c1c146709e803b6"
+      },
       "source": {
         "authors": [
           "Maxie Dion Schmidt"
@@ -34,7 +58,7 @@
         "revision": "e8f2242c13da030423859ad0b086f7a1baf5b7a3",
         "sha256": "ddb706395e2bbc5be363632c8b5893e9be26a287c04ccd62b349680fbc779dc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e415a4a48311975283adf665d4dc4f88538f8d4bf0db25388c1c146709e803b6"
     }
   }
