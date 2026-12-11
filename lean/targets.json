@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-174834-6BFB-SchmidtBoundedSignSmoothingCounterexample",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, take\n$$\nf(n)=2\\bigl(1+4\\,\\mathbf{1}_{2\\mid n}\\bigr).\n$$\nIts exact range is $\\{2,10\\}$, with $f(1)=2$ and $f(2)=10$. In particular, $f(n)\\ge 1$ on the positive integers. For every $n\\ge 3$, it satisfies\n$$\nf(n)\\le 10|q^*(n)|.\n$$\nFor every positive cutoff $N$, each of the sequences $c_1[f^{-1}](n)$ and $(-1)^n c_2[f^{-1}](n)$ takes a strictly positive value and a strictly negative value at indices $n\\ge N$.\n\nWith the paper’s sign convention, this same input violates both of Schmidt’s eventual sign assertions. For every positive $N$ there is an $n\\ge N$ with\n$$\n\\operatorname{sgn}\\bigl(c_2[f^{-1}](n+1)\\bigr)\n\\ne -\\operatorname{sgn}\\bigl(c_2[f^{-1}](n)\\bigr),\n$$\nwhich gives failure of part (A). For every positive $N$ there are $m,n\\ge N$ with\n$$\n\\operatorname{sgn}\\bigl(c_1[f^{-1}](m)\\bigr)\n\\ne \\operatorname{sgn}\\bigl(c_1[f^{-1}](n)\\bigr),\n$$\nwhich gives failure of part (B).",
+          "title": "A bounded counterexample to both parts of Schmidt’s sign-smoothing theorem",
+          "value": "A single bounded positive input satisfies the growth hypothesis and defeats both eventual sign assertions. The same input produces both strict signs arbitrarily late in the two indicated sequences."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，取\n$$\nf(n)=2\\bigl(1+4\\,\\mathbf{1}_{2\\mid n}\\bigr).\n$$\n它的值域恰为 $\\{2,10\\}$，其中 $f(1)=2$、$f(2)=10$，所以它在所有正整数上满足 $f(n)\\ge 1$。对每个 $n\\ge 3$，都有\n$$\nf(n)\\le 10|q^*(n)|.\n$$\n对任意正整数阈值 $N$，数列 $c_1[f^{-1}](n)$ 和 $(-1)^n c_2[f^{-1}](n)$ 各自在下标 $n\\ge N$ 的范围内取到严格正值和严格负值。\n\n在论文的符号约定下，同一个输入使两项最终符号断言都失败。对任意正整数 $N$，存在 $n\\ge N$ 使得\n$$\n\\operatorname{sgn}\\bigl(c_2[f^{-1}](n+1)\\bigr)\n\\ne -\\operatorname{sgn}\\bigl(c_2[f^{-1}](n)\\bigr),\n$$\n所以 A 项的最终交替性失败。对任意正整数 $N$，存在 $m,n\\ge N$ 使得\n$$\n\\operatorname{sgn}\\bigl(c_1[f^{-1}](m)\\bigr)\n\\ne \\operatorname{sgn}\\bigl(c_1[f^{-1}](n)\\bigr),\n$$\n所以 B 项的最终恒定性失败。",
+          "title": "Schmidt 符号平滑定理两项断言的同一个有界反例",
+          "value": "同一个有界正输入符合增长假设，并同时推翻两项最终符号断言。两条指定的数列在任意阈值后都取到严格正值和严格负值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maxie Dion Schmidt"
+        ],
+        "locator": "Schmidt’s Theorem One dot Four, parts A and B, on page three. Definitions One dot One and One dot Three on pages two and three. The Route portion of the fixed Trureturing dossier contains the counterexample theorem and its proof.",
+        "path": "README.md",
+        "prior_credit": "Maxie Dion Schmidt stated the two sign assertions in his 2026 paper. The Trureturing correction dossier gives the elementary dyadic proof for the input taking the values two and ten. The linked Trureturing issue records a Mellin argument for a different bounded input taking the values two and four.",
+        "revision": "0cebd622728255fe72864bcb55f0b52ba63e62ed",
+        "sha256": "33728d26b4b4aef10b71c5df6c10bd6a06ffaf8d3f0691b8b87e704878f79e41"
+      },
+      "state": "preparing",
+      "target_digest": "b88bb6347de9327564ea03be8c3b8c876b4e6bc8ff02d572818034272387f93b"
+    }
+  }
 }
