@@ -155,7 +155,18 @@ theorem magnitude_right_sum (L : ℕ) :
     _ = _ := by rw [tsum_mul_left, hs]; ring
 
 
-set_option maxHeartbeats 900000 in
+private theorem signed_right_bound (L : ℕ) :
+    |∑' k : ℕ, signedTerm (sampleTime L) (k + (L + 1))| ≤
+      magnitude (sampleTime L) L / 3 := by
+  let f := signedTerm (sampleTime L)
+  have ha : Summable fun k => |f k| := signedTerm_summable_abs L
+  have hs : Summable fun k : ℕ => ‖f (k + (L + 1))‖ := by
+    simp only [Real.norm_eq_abs]
+    exact (summable_nat_add_iff (f := fun k : ℕ => |f k|) (L + 1)).mpr ha
+  refine (by simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hs :
+    |∑' k : ℕ, f (k + (L + 1))| ≤ ∑' k : ℕ, |f (k + (L + 1))|).trans ?_
+  simpa only [f, abs_signedTerm] using magnitude_right_sum L
+
 theorem signed_sum_lower (L : ℕ) :
     magnitude (sampleTime L) L / 3 ≤
       (-1 : ℝ) ^ L * (∑' k : ℕ, signedTerm (sampleTime L) k) := by
@@ -169,13 +180,8 @@ theorem signed_sum_lower (L : ℕ) :
   have hleft : |∑ k ∈ Finset.range L, f k| ≤ magnitude (sampleTime L) L / 3 :=
     (Finset.abs_sum_le_sum_abs _ _).trans (by
       simpa only [f, abs_signedTerm] using magnitude_left_sum L)
-  have hright : |∑' k : ℕ, f (k + (L + 1))| ≤ magnitude (sampleTime L) L / 3 := by
-    have hs : Summable fun k : ℕ => ‖f (k + (L + 1))‖ := by
-      simp only [Real.norm_eq_abs]
-      exact (summable_nat_add_iff (L + 1)).mpr ha
-    refine (by simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hs :
-      |∑' k : ℕ, f (k + (L + 1))| ≤ ∑' k : ℕ, |f (k + (L + 1))|).trans ?_
-    simpa only [f, abs_signedTerm] using magnitude_right_sum L
+  have hright := signed_right_bound L
+  change |∑' k : ℕ, f (k + (L + 1))| ≤ magnitude (sampleTime L) L / 3 at hright
   change magnitude (sampleTime L) L / 3 ≤ (-1 : ℝ) ^ L * (∑' k : ℕ, f k)
   rw [hsplit]
   have hcentral : (-1 : ℝ) ^ L * f L = magnitude (sampleTime L) L := by
